@@ -102,3 +102,25 @@
   reiniciar();
 })();
 
+
+/* Barra do topo: fica presa ao rolar, um pouco mais baixa, e vira menu de três linhas no celular. */
+(function () {
+  var barra = document.getElementById('barra');
+  if (!barra) return;
+  var menu = barra.querySelector('.barra-menu');
+  var nav = document.getElementById('menu-principal');
+  function aoRolar() { barra.classList.toggle('rolou', window.scrollY > 40); }
+  window.addEventListener('scroll', aoRolar, { passive: true });
+  aoRolar();
+  if (!menu || !nav) return;
+  function abrir(sim) {
+    nav.classList.toggle('aberto', sim);
+    menu.setAttribute('aria-expanded', sim ? 'true' : 'false');
+    menu.setAttribute('aria-label', sim ? 'Fechar menu' : 'Abrir menu');
+  }
+  menu.addEventListener('click', function () { abrir(menu.getAttribute('aria-expanded') !== 'true'); });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) abrir(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { abrir(false); menu.focus(); }
+  });
+})();
