@@ -58,3 +58,47 @@
   }
   mostrar('farinhas', false);
 })();
+
+/* Carrossel do topo: troca a imagem a cada 4 segundos. */
+(function () {
+  var box = document.querySelector('.carrossel');
+  var pontos = document.querySelector('.carrossel-pontos');
+  if (!box || !pontos) return;
+  var slides = Array.prototype.slice.call(box.querySelectorAll('.slide'));
+  if (slides.length < 2) return;
+  var atual = 0, timer = null, pausado = false;
+  var reduzir = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var botoes = slides.map(function (img, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Mostrar imagem ' + (i + 1) + ' de ' + slides.length + ': ' + img.alt);
+    b.addEventListener('click', function () { ir(i); reiniciar(); });
+    pontos.appendChild(b);
+    return b;
+  });
+  function ir(i) {
+    slides[atual].classList.remove('ativo');
+    slides[atual].setAttribute('aria-hidden', 'true');
+    botoes[atual].removeAttribute('aria-current');
+    atual = (i + slides.length) % slides.length;
+    var img = slides[atual];
+    img.removeAttribute('loading');
+    img.classList.add('ativo');
+    img.removeAttribute('aria-hidden');
+    botoes[atual].setAttribute('aria-current', 'true');
+  }
+  function proximo() { if (!pausado && !document.hidden) ir(atual + 1); }
+  function reiniciar() {
+    if (reduzir) return;
+    clearInterval(timer);
+    timer = setInterval(proximo, 4000);
+  }
+  botoes[0].setAttribute('aria-current', 'true');
+  var moldura = box.parentNode;
+  moldura.addEventListener('mouseenter', function () { pausado = true; });
+  moldura.addEventListener('mouseleave', function () { pausado = false; });
+  moldura.addEventListener('focusin', function () { pausado = true; });
+  moldura.addEventListener('focusout', function () { pausado = false; });
+  reiniciar();
+})();
+

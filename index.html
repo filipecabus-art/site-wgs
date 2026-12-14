@@ -29,6 +29,17 @@ button:focus-visible{outline:3px solid #CDAB6F;outline-offset:3px}
 @media (max-width: 640px){h1{font-size:44px !important}h2{font-size:34px !important}}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 </style>
+<style>
+.carrossel{position:relative;width:100%;height:100%}
+.carrossel .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;opacity:0;transition:opacity .9s ease}
+.carrossel .slide.ativo{opacity:1}
+.carrossel .slide.fundo-branco{mix-blend-mode:multiply}
+.carrossel-pontos{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:center;gap:2px}
+.carrossel-pontos button{width:24px;height:24px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.carrossel-pontos button::before{content:"";width:9px;height:9px;border-radius:50%;border:2px solid #20405C;background:transparent;box-sizing:border-box}
+.carrossel-pontos button[aria-current="true"]::before{background:#20405C}
+@media (prefers-reduced-motion: reduce){.carrossel .slide{transition:none}}
+</style>
 </head>
 <body>
 <div style="font-family: 'DM Sans', system-ui, sans-serif; color: #132838; background: #F6EEDF; min-height: 100vh; position: relative">
@@ -63,7 +74,7 @@ Pedir orçamento</a>
 <button type="button" data-ir="produtos" style="display: inline-flex; align-items: center; min-height: 56px; box-sizing: border-box; background: #FFFFFF; color: #20405C; padding: 0 26px; border: 2px solid #CDAB6F; border-radius: 10px; font-weight: 700; font-size: 17px; font-family: inherit; cursor: pointer">Ver produtos</button>
 </div>
 </div>
-<div style="flex: 1 1 420px; aspect-ratio: 4 / 3; box-sizing: border-box; border-radius: 16px; background: #F6EEDF; border: 2px solid #CDAB6F; padding: 24px; overflow: hidden; display: flex; align-items: center; justify-content: center"><img src="img/oleo-de-algodao-elogiata-em-balde-de-14-5-kg-e-garrafas-de.webp" alt="Óleo de algodão Elogiata em balde de 14,5 kg e garrafas de 900 ml, 3 L e 5 L" style="width: 100%; height: 100%; object-fit: contain; display: block"></div>
+<div style="flex: 1 1 420px; aspect-ratio: 4 / 3; box-sizing: border-box; border-radius: 16px; background: #F6EEDF; border: 2px solid #CDAB6F; padding: 24px; overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center"><div class="carrossel" role="region" aria-roledescription="carrossel" aria-label="Alguns dos nossos produtos"><img class="slide ativo fundo-branco" src="img/linha-dona-benta-profissional-farinhas-para-panificacao.webp" alt="Linha Dona Benta Profissional: farinhas para panificação, pizza e pastel, misturas e fermento" decoding="async"><img class="slide fundo-branco" src="img/cearense-paes-sacos-de-25-kg-e-50-kg.webp" alt="Farinha Cearense Pães, sacos de 25 kg e 50 kg" decoding="async" loading="lazy" aria-hidden="true"><img class="slide fundo-branco" src="img/produtos/farinha-de-trigo-dona-maria.webp" alt="Farinha de trigo Dona Maria, sacos de 25 kg e 50 kg" decoding="async" loading="lazy" aria-hidden="true"><img class="slide fundo-branco" src="img/produtos/farinha-de-trigo-medalha-de-ouro-extra-clara.webp" alt="Farinha de trigo Medalha de Ouro Extra Clara, 25 kg" decoding="async" loading="lazy" aria-hidden="true"><img class="slide" src="img/oleo-de-algodao-elogiata-em-balde-de-14-5-kg-e-garrafas-de.webp" alt="Óleo de algodão Elogiata em balde de 14,5 kg e garrafas de 900 ml, 3 L e 5 L" decoding="async" loading="lazy" aria-hidden="true"><img class="slide fundo-branco" src="img/produtos/farinha-de-trigo-diamante-pao-saco-de-rafia.webp" alt="Farinha de trigo Diamante Pão, saco de ráfia de 25 kg" decoding="async" loading="lazy" aria-hidden="true"><img class="slide fundo-branco" src="img/produtos/farinha-de-trigo-suprema-premium.webp" alt="Farinha de trigo Suprema Premium, 25 kg" decoding="async" loading="lazy" aria-hidden="true"><img class="slide" src="img/linha-elogiata-gordura-de-palma-fry-gordura-vegetal-oleo-de.webp" alt="Linha Elogiata: gordura de palma, Fry, gordura vegetal, óleo de algodão e margarinas" decoding="async" loading="lazy" aria-hidden="true"></div><div class="carrossel-pontos" role="group" aria-label="Escolher imagem"></div></div>
 </div>
 </section>
 
